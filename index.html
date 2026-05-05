@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card card">
+      <div class="logo-wrap">
+        <i class="fa-solid fa-book-open-reader logo-icon"></i>
+        <div>
+          <h1>LMS Pro</h1>
+          <p>Library Login</p>
+        </div>
+      </div>
+      <p class="auth-sub">Sign in as librarian or member.</p>
+      <form id="loginForm" class="modal-body">
+        <div class="field">
+          <label for="loginRole">Login As</label>
+          <select id="loginRole" name="role">
+            <option value="librarian">Librarian</option>
+            <option value="user">Member</option>
+          </select>
+        </div>
+        <div id="memberLoginWrap" class="field hidden">
+          <label for="loginMemberId">Member ID</label>
+          <select id="loginMemberId" name="memberId"></select>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Enter password" required />
+        </div>
+        <div id="loginError" class="error"></div>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+      <small class="auth-hint">Demo passwords: Librarian = <b>admin123</b>, Member = <b>user123</b></small>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo-wrap">
+        <i class="fa-solid fa-book-open-reader logo-icon"></i>
+        <div>
+          <h1>LMS Pro</h1>
+          <p>Smart Library</p>
+        </div>
+      </div>
+      <nav id="sidebarNav" class="nav-list"></nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar card">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Manage your library in one place.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="select-group">
+            <label>Logged In As</label>
+            <div id="sessionLabel" class="session-label">Librarian</div>
+          </div>
+
+          <button id="notificationBtn" class="icon-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span id="notifCount" class="badge">0</span>
+          </button>
+          <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+      </header>
+
+      <section id="appRoot" class="content"></section>
+    </main>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="closeModalBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+    </div>
+  </div>
+
+  <template id="loadingTemplate">
+    <div class="loading-state card">
+      <div class="spinner"></div>
+      <p>Loading library data...</p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
